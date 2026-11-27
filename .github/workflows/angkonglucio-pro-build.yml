@@ -26,12 +26,28 @@ jobs:
             -scheme AngkongLucioPro \
             -sdk iphonesimulator \
             -configuration Debug \
-            -derivedDataPath build/DerivedData \
+            -derivedDataPath build/Simulator \
             CODE_SIGNING_ALLOWED=NO \
             build
       - name: Upload simulator app
         uses: actions/upload-artifact@v4
         with:
           name: AngkongLucio-Pro-iOS-Simulator
-          path: AngkongLucio-Pro/build/DerivedData/Build/Products/Debug-iphonesimulator/AngkongLucio-Pro.app
+          path: AngkongLucio-Pro/build/Simulator/Build/Products/Debug-iphonesimulator/AngkongLucio-Pro.app
+          if-no-files-found: error
+      - name: Build for physical iOS devices (unsigned)
+        run: |
+          xcodebuild \
+            -project AngkongLucioPro.xcodeproj \
+            -scheme AngkongLucioPro \
+            -destination 'generic/platform=iOS' \
+            -configuration Debug \
+            -derivedDataPath build/Device \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Upload unsigned iOS device app
+        uses: actions/upload-artifact@v4
+        with:
+          name: AngkongLucio-Pro-iOS-Device-Unsigned
+          path: AngkongLucio-Pro/build/Device/Build/Products/Debug-iphoneos/AngkongLucio-Pro.app
           if-no-files-found: error
