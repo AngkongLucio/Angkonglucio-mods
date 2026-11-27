@@ -1,0 +1,30 @@
+name: AngkongLucio-Pro iOS Build
+on:
+  push:
+    paths:
+      - "AngkongLucio-Pro/**"
+      - ".github/workflows/angkonglucio-pro-build.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: AngkongLucio-Pro
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build for iOS simulator
+        run: |
+          xcodebuild \
+            -project AngkongLucioPro.xcodeproj \
+            -scheme AngkongLucioPro \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
