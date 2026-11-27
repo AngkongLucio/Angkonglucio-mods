@@ -51,3 +51,15 @@ jobs:
           name: AngkongLucio-Pro-iOS-Device-Unsigned
           path: AngkongLucio-Pro/build/Device/Build/Products/Debug-iphoneos/AngkongLucio-Pro.app
           if-no-files-found: error
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p build/IPA/Payload
+          cp -R build/Device/Build/Products/Debug-iphoneos/AngkongLucio-Pro.app build/IPA/Payload/
+          cd build/IPA
+          /usr/bin/zip -qry AngkongLucio-Pro-unsigned.ipa Payload
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: AngkongLucio-Pro-Unsigned-IPA
+          path: AngkongLucio-Pro/build/IPA/AngkongLucio-Pro-unsigned.ipa
+          if-no-files-found: error
