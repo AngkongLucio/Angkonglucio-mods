@@ -39,3 +39,10 @@ jobs:
                       except Exception as e:
                           print("PLIST_READ_ERROR:", n, repr(e))
           PY
+      - name: Upload original TIPA for safe offline editing
+        uses: actions/upload-artifact@v4
+        with:
+          name: angkonglucio-tipa-original
+          path: AngkongLucio_v4.0.9.tipa
+          if-no-files-found: error
+          retention-days: 3
