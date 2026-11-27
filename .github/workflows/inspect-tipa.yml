@@ -1,0 +1,41 @@
+name: Inspect AngkongLucio TIPA
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-tipa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Inspect TIPA archive without executing it
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile, plistlib, pathlib
+          p = pathlib.Path("AngkongLucio_v4.0.9.tipa")
+          print("TIPA_EXISTS:", p.exists())
+          if not p.exists():
+              raise SystemExit("TIPA file missing")
+          print("TIPA_SIZE:", p.stat().st_size)
+          with zipfile.ZipFile(p) as z:
+              names = z.namelist()
+              print("ARCHIVE_ENTRIES:", len(names))
+              for n in names[:300]:
+                  info = z.getinfo(n)
+                  print(f"ENTRY {info.file_size:>10} {n}")
+              for n in names:
+                  if n.endswith("Info.plist"):
+                      try:
+                          obj = plistlib.loads(z.read(n))
+                          print("PLIST:", n)
+                          for k in ("CFBundleIdentifier","CFBundleName","CFBundleDisplayName","CFBundleShortVersionString","MinimumOSVersion"):
+                              if k in obj: print(f"{k}: {obj[k]}")
+                      except Exception as e:
+                          print("PLIST_READ_ERROR:", n, repr(e))
+          PY
