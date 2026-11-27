@@ -33,5 +33,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AngkongLucio-Pro-iOS-Simulator
-          path: AngkongLucio-Pro/build/DerivedData/Build/Products/Debug-iphonesimulator/AngkongLucioPro.app
+          path: AngkongLucio-Pro/build/DerivedData/Build/Products/Debug-iphonesimulator/AngkongLucio-Pro.app
           if-no-files-found: error
