@@ -26,5 +26,12 @@ jobs:
             -scheme AngkongLucioPro \
             -sdk iphonesimulator \
             -configuration Debug \
+            -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             build
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: AngkongLucio-Pro-iOS-Simulator
+          path: AngkongLucio-Pro/build/DerivedData/Build/Products/Debug-iphonesimulator/AngkongLucioPro.app
+          if-no-files-found: error
